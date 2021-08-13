@@ -6,9 +6,10 @@ We hope that this documentation could push these new technologies further.
 ### Starting point
 
 #### Faust and libfaust
+
 Faust is an audio processing programming language developing by Grame-CNCM and Stanford. Thanks to LLVM and Emscripten, the Faust compiler originally written in C++ could be ported to WebAssembly module easily. When the compiler was casted in a WebAssembly file `libfaust-wasm.wasm`, a corresponding JavaScript file is also been generated as JavaScript frontend `libfaust-wasm.js`, including an API which allows us to access the WebAssembly-side functions and variables with JavaScript. This frontend uses "Universal Module Definition" aka. UMD which friendly exports the whole wrapper as a compatible JavaScript module in widely-used JavaScript environment. 
 
-Files [llvm-dsp.h](https://github.com/grame-cncm/faust/blob/master-dev/architecture/faust/dsp/llvm-dsp.h) [libfaust.h](https://github.com/grame-cncm/faust/blob/master-dev/compiler/generator/libfaust.h) define all the functions available in libfaust. In addition, The Emscripten module serves C-like methods like `_malloc` or `_free` to interact with variable pointers. These are useful to set parameters or get results of libfaust functions.
+Files [llvm-dsp.h](https://github.com/grame-cncm/faust/blob/master-dev/architecture/faust/dsp/llvm-dsp.h) and [libfaust.h](https://github.com/grame-cncm/faust/blob/master-dev/compiler/generator/libfaust.h) define all the functions available in libfaust. In addition, The Emscripten module serves C-like methods like `_malloc` or `_free` to interact with variable pointers. These are useful to set parameters or get results of libfaust functions.
 
 ### Goal
 
